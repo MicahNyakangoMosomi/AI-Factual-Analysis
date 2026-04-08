@@ -1,0 +1,622 @@
+# 🎬 Visual Step-by-Step: From Zero to Running
+
+## Timeline: 15 Minutes to First Result
+
+```
+⏲️  0:00 ──────────────────────────────────────────────────
+│   START HERE - You are reading this file
+│
+│   ⏰ 2 min read, understand what this is
+│
+├─→ ⏲️  0:02 ──────────────────────────────────────────────────
+│   Open README.md  
+│   
+│   📖 Understand:
+│      • This is a 3-layer system (notebook→backend→frontend)
+│      • Each layer has a purpose
+│      • All layers work together
+│
+├─→ ⏲️  0:04 ──────────────────────────────────────────────────
+│   Open QUICK_START.md
+│   
+│   🚀 You see copy-pasteable commands
+│   
+├─→ ⏲️  0:05 ──────────────────────────────────────────────────
+│   Open Terminal 1
+│   
+│   $ cd backend
+│   $ python -m venv venv
+│   $ venv\Scripts\activate
+│   [installing packages...]
+│   $ python -m spacy download en_core_web_md
+│   [downloading 50MB spaCy model...]
+│   $ python -m uvicorn app:app --reload
+│   
+│   ✅ Backend running on 8000
+│   
+├─→ ⏲️  0:10 ──────────────────────────────────────────────────
+│   Open Terminal 2
+│   
+│   $ cd frontend
+│   $ npm install
+│   [installing packages...]
+│   $ npm run dev
+│   
+│   ✅ Frontend running on 5173
+│   
+├─→ ⏲️  0:12 ──────────────────────────────────────────────────
+│   Open Browser at localhost:5173
+│   
+│   🎨 See the interface
+│   
+├─→ ⏲️  0:12:30 ────────────────────────────────────────────────
+│   Fill in the form:
+│   
+│   Context:
+│   "The Earth orbits the Sun every 365 days."
+│   
+│   Question:
+│   "How long does Earth take to orbit?"
+│   
+│   Answer:
+│   "Earth takes 365 days to orbit the Sun."
+│   
+├─→ ⏲️  0:13 ────────────────────────────────────────────────
+│   Click "Check Factuality"
+│   
+│   ⏳ [Loading spinner for 0.5 seconds]
+│
+├─→ ⏲️  0:13:30 ────────────────────────────────────────────────
+│   See results:
+│   
+│   ✓ FACTUAL
+│   ━━━━━━━━━━━━━━━━━━━━━━━━ 92%
+│   
+│   Factual         92%
+│   Contradiction    6%
+│   Irrelevant       2%
+│   
+│   NLP Feature Analysis:
+│   ├─ ent_overlap_qa:    0.750
+│   ├─ ent_overlap_ac:    0.800
+│   ├─ pos_overlap:       0.833
+│   ├─ semantic_sim_qa:   0.923
+│   ├─ semantic_sim_ac:   0.891
+│   ├─ jaccard_qa:        0.650
+│   └─ negation_mismatch: 0
+│
+└─→ ⏲️  0:14 ────────────────────────────────────────────────
+    🎉 SUCCESS - System is working
+    
+    You can now:
+    • Try more test cases
+    • Read how it works
+    • Integrate into your app
+    • Deploy to production
+    
+    Total time: 15 minutes
+```
+
+---
+
+## The 3-Layer System Explained
+
+### Layer 1: Notebook (Training)
+
+```
+What it does:
+  • Reads 21,021 training examples
+  • Learns patterns from data
+  • Creates trained model
+  
+When:
+  • Once during setup
+  • ✓ Already done for you
+  
+Output:
+  3 model files (pickle format)
+  ├─ factuality_model_rf.pkl (22 MB)
+  ├─ factuality_vectorizer.pkl (5 MB)
+  └─ type_mapping.pkl (1 KB)
+
+Code location:
+  factual_check.ipynb (16 cells, already executed)
+```
+
+### Layer 2: Backend (Inference)
+
+```
+What it does:
+  • Receives prediction requests
+  • Loads trained models
+  • Extracts features
+  • Runs model
+  • Returns results
+  
+When:
+  • Runs continuously
+  • Processes every request
+  
+Technology:
+  • Python
+  • FastAPI (web framework)
+  • spaCy (NLP)
+  • scikit-learn (ML)
+  
+Start it:
+  $ python -m uvicorn app:app --reload
+  
+Access it:
+  http://localhost:8000
+  POST /predict endpoint
+  
+Code location:
+  backend/app.py
+```
+
+### Layer 3: Frontend (Interface)
+
+```
+What it does:
+  • Shows user interface
+  • Takes user input
+  • Calls backend
+  • Displays results
+  
+When:
+  • Runs continuously
+  • User interacts with it
+  
+Technology:
+  • React (web framework)
+  • Vite (build tool)
+  • Axios (HTTP client)
+  
+Start it:
+  $ npm run dev
+  
+Access it:
+  http://localhost:5173
+  
+Code location:
+  frontend/src/App.jsx
+```
+
+---
+
+## Understanding the Flow (Visual)
+
+### One Complete Prediction
+
+```
+USER AT FRONTEND
+                                          ┌─────────────────┐
+┌─────────────────────────────────────┐  │  "What is X?"   │
+│  Fact Check AI                      │  │                 │
+│  ─────────────────────────────────  │  │  [Input Form]   │
+│                                     │  │                 │
+│  Context:                           │  │  ┌───────────┐  │
+│  ┌─────────────────────────────┐   │  │  │ Generate  │  │
+│  │ "X is defined as..."        │   │  │  │ Answer ✓  │  │
+│  └─────────────────────────────┘   │  │  └───────────┘  │
+│                                     │  │                 │
+│  Question:                          │  │  "Answer"       │
+│  ┌─────────────────────────────┐   │  │  ────────       │
+│  │ "What is X?"                │   │  │  ┌───────────┐  │
+│  └─────────────────────────────┘   │  │  │ Verified? │  │
+│                                     │  │  │ YES ✓     │  │
+│  Generated Answer:                  │  │  └───────────┘  │
+│  ┌─────────────────────────────┐   │  │                 │
+│  │ [Generated by AI]           │   │  └─────────────────┘
+│  └─────────────────────────────┘   │
+│                                     │
+│  [Check Factuality BUTTON]          │
+│                                     │
+└─────────────────────────────────────┘
+              ↓ Click
+              
+        ┌─────────────────┐
+        │ LOADING STATE   │
+        │  ⏳ Checking... │
+        │  (0.5 sec)      │
+        └─────────────────┘
+              ↓
+              
+┌───────────────────────────────────────┐
+│ BACKEND PROCESSING (Layer 2)          │
+├───────────────────────────────────────┤
+│                                       │
+│ 1. Receive: context, question, answer│
+│                                       │
+│ 2. Use spaCy to extract 7 features   │
+│    └─ Entities, grammar, similarity  │
+│                                       │
+│ 3. Use TF-IDF to extract 5000 features
+│    └─ Word importance patterns       │
+│                                       │
+│ 4. Combine: 5007 total features      │
+│                                       │
+│ 5. Run Random Forest model (200 trees)
+│    ├─ Tree 1: "FACTUAL"              │
+│    ├─ Tree 2: "FACTUAL"              │
+│    ├─ ...                            │
+│    └─ Tree 200: "FACTUAL"            │
+│       Result: 184/200 trees vote     │
+│               → 92% confidence       │
+│                                       │
+│ 6. Build response JSON:              │
+│    {                                 │
+│      prediction: "factual",          │
+│      confidence: 0.92,               │
+│      probabilities: {...},           │
+│      feature_breakdown: {...}        │
+│    }                                 │
+└───────────────────────────────────────┘
+              ↓
+              
+        ┌──────────────────┐
+        │ HTTP RESPONSE    │
+        │ 200 OK           │
+        │ [JSON payload]   │
+        └──────────────────┘
+              ↓
+              
+┌─────────────────────────────────────────┐
+│ FRONTEND DISPLAYS (Layer 3)             │
+├─────────────────────────────────────────┤
+│                                         │
+│            ✓ FACTUAL                    │
+│   ━━━━━━━━━━━━━━━━━━━━━━━━━ 92%        │
+│                                         │
+│  Factual         92%  ●●●●●●●●●●●     │
+│  Contradiction    6%  ●●                │
+│  Irrelevant       2%  ●                 │
+│                                         │
+│  NLP Feature Analysis                   │
+│  ├─ ent_overlap_qa:    0.750            │
+│  ├─ ent_overlap_ac:    0.800            │
+│  ├─ pos_overlap:       0.833            │
+│  ├─ semantic_sim_qa:   0.923            │
+│  ├─ semantic_sim_ac:   0.891            │
+│  ├─ jaccard_qa:        0.650            │
+│  └─ negation_mismatch: 0                │
+│                                         │
+└─────────────────────────────────────────┘
+        ⏱️ Total: 0.5 seconds
+```
+
+---
+
+## Test-Driven Verification
+
+### Test 1: Factual Answer
+
+**Input:**
+
+```
+Context: "Albert Einstein developed the theory of relativity."
+Question: "Who developed the theory of relativity?"
+Answer: "Albert Einstein developed the theory of relativity."
+```
+
+**Expected Output:**
+
+```
+✓ FACTUAL (High confidence 85%+)
+Reason: Answer word-for-word matches context and answers question
+```
+
+**What's happening:**
+
+- Entity overlap: HIGH (Einstein, relativity in both)
+- Semantic similarity: HIGH (same meaning)
+- Grammar overlap: HIGH (same structure)
+- Result: FACTUAL ✓
+
+---
+
+### Test 2: Contradictory Answer
+
+**Input:**
+
+```
+Context: "Water freezes at 0°C under normal pressure."
+Question: "At what temperature does water freeze?"
+Answer: "Water freezes at 100°C."
+```
+
+**Expected Output:**
+
+```
+✗ CONTRADICTION (High confidence 70%+)
+Reason: Answer contradicts context (100°C vs 0°C)
+```
+
+**What's happening:**
+
+- Entity overlap: HIGH (water, freezes, temperature in both)
+- Semantic similarity: MEDIUM (structure similar but content conflicts)
+- Negation: Subtle conflict (boiling temp vs freezing temp)
+- Result: CONTRADICTION ✓
+
+---
+
+### Test 3: Irrelevant Answer
+
+**Input:**
+
+```
+Context: "Photosynthesis converts sunlight to chemical energy in plants."
+Question: "What is photosynthesis?"
+Answer: "Bananas are yellow fruits that grow in tropical regions."
+```
+
+**Expected Output:**
+
+```
+⚠ IRRELEVANT (High confidence 65%+)
+Reason: Answer doesn't address the question topic
+```
+
+**What's happening:**
+
+- Entity overlap: LOW (no shared entities)
+- Semantic similarity: LOW (completely different topics)
+- Topic: Bananas vs Photosynthesis (no connection)
+- Result: IRRELEVANT ✓
+
+---
+
+## What Each Feature Tells Us
+
+### Feature 1: Entity Overlap (Q↔A)
+
+```
+Question: "What did Einstein discover?"
+Answer: "Einstein discovered E=mc²"
+
+Entities in Q: [Einstein, discover]
+Entities in A: [Einstein, E=mc², discover]
+
+Overlap = 2/2 = 1.0 (Perfect overlap)
+→ Indicates relevant answer
+```
+
+### Feature 2: Entity Overlap (A↔Context)
+
+```
+Answer: "Einstein developed relativity"
+Context: "Einstein worked on physics and developed relativity"
+
+Entities in A: [Einstein, relativity]
+Entities in C: [Einstein, physics, relativity]
+
+Overlap = 2/3 = 0.67 (High overlap)
+→ Indicates answer grounded in context
+```
+
+### Feature 3: Grammar Overlap
+
+```
+Question: "How does photosynthesis work?"
+Answer: "Photosynthesis works by converting light energy."
+
+Q POS tags: [ADV, NOUN, VERB]
+A POS tags: [NOUN, VERB, ADP, VERB, NOUN]
+
+Shared: [NOUN, VERB]
+→ Similar grammatical structure
+```
+
+### Feature 4: Semantic Similarity (Q↔A) ⭐
+
+```
+Question: "What is the capital of France?"
+Answer: "Paris is the capital of France"
+
+Q vector: [300-dimensional embedding]
+A vector: [300-dimensional embedding]
+
+Cosine similarity = 0.89 (0-1 scale)
+→ Meaning is very similar
+→ VERY IMPORTANT for correct predictions
+```
+
+### Feature 5: Semantic Similarity (A↔C)
+
+```
+Answer: "The Earth is round"
+Context: "The Earth is a sphere"
+
+Meaning: Very similar (round ≈ sphere)
+Similarity: 0.92
+→ Answer reflects context meaning
+```
+
+### Feature 6: Word/Token Overlap
+
+```
+Question: "What is X?"
+Answer: "X is a type of Y"
+
+Q words: {what, is, x}
+A words: {x, is, a, type, of, y}
+
+Shared: {x, is}
+Total: {what, is, x, a, type, of, y} = 7
+
+Jaccard = 2/7 = 0.29
+```
+
+### Feature 7: Negation Consistency
+
+```
+Question: "Is X NOT harmful?"
+Answer: "X is harmful"
+
+Negation in Q: 1 (NOT)
+Negation in A: 0
+
+Mismatch = |1-0| > 0 = 1 (contradiction detected!)
+```
+
+---
+
+## Troubleshooting Flow
+
+### Problem: Backend won't start
+
+```
+$ python -m uvicorn app:app --reload
+
+ERROR: ModuleNotFoundError: No module named 'spacy'
+
+✓ Solution:
+  $ pip install spacy
+  $ python -m spacy download en_core_web_md
+  $ python -m uvicorn app:app --reload
+```
+
+### Problem: Frontend won't connect
+
+```
+Error: "Failed to get prediction. Ensure backend is running."
+
+Debugging steps:
+1. $ curl http://localhost:8000/health
+   → Should return: {"status":"ok","models_loaded":true}
+   
+2. Check backend terminal:
+   → Should show: "Uvicorn running on http://0.0.0.0:8000"
+   
+3. Frontend API URL might be wrong:
+   → Edit frontend/src/App.jsx line 7
+   → Verify: const API_URL = 'http://localhost:8000'
+```
+
+### Problem: Port already in use
+
+```
+ERROR: Address already in use
+
+✓ Solution:
+  Option 1: Use different port
+    $ python -m uvicorn app:app --port 8001
+    
+  Option 2: Kill process using port
+    Windows: netstat -ano | findstr :8000
+            taskkill /PID <PID> /F
+    Mac/Linux: lsof -i :8000
+              kill -9 <PID>
+```
+
+---
+
+## Next: Understand the System
+
+Once running, understand by reading (in order):
+
+1. **README.md** (2 min)
+   - Navigation & quick overview
+
+2. **OVERVIEW.md** (5 min)
+   - Visual architecture diagrams
+
+3. **DATA_FLOW.md** (20 min)
+   - See how data moves through system
+
+4. **INTEGRATION_GUIDE.md** (30 min)
+   - Understand all components deeply
+
+5. **TECHNICAL.md** (40 min)
+   - Deep technical specifications
+
+---
+
+## Pro Tips
+
+✨ **Tip 1:** Start with obvious test cases
+
+- Clear right/wrong answers help you understand
+- Then try edge cases
+
+✨ **Tip 2:** Look at feature breakdown
+
+- Helps you understand why prediction was made
+- semantic_sim_qa = how well answer addresses question
+- Other features provide context
+
+✨ **Tip 3:** Try longer context
+
+- More context = better predictions
+- Short context = less accurate
+
+✨ **Tip 4:** Check confidence score
+
+- 90%+ = trust it
+- 50-70% = consider reviewing manually
+- <50% = definitely review
+
+✨ **Tip 5:** Use for educational content
+
+- System trained on educational Q&A
+- Works best for learning materials
+- Not for news/general knowledge
+
+---
+
+## Success Indicators
+
+### ✅ System is working when
+
+1. Backend starts without errors
+
+   ```
+   INFO: Uvicorn running on http://0.0.0.0:8000
+   INFO: Application startup complete
+   ```
+
+2. Frontend loads at localhost:5173
+
+   ```
+   You see: "Fact Check AI" title
+   You see: Input form with 3 fields
+   You see: "Check Factuality" button
+   ```
+
+3. First test case works
+
+   ```
+   Input: Factual answer to question
+   Output: ✓ FACTUAL (92% confidence)
+   ```
+
+4. Can see feature breakdown
+
+   ```
+   All 7 features shown with values
+   Probabilities shown for all 3 classes
+   Confidence meter displayed
+   ```
+
+---
+
+## You're Ready
+
+```
+🚀 System is running
+✅ All tests pass
+📊 Results display correctly
+📚 Documentation available
+💪 Ready for action
+
+Next: Try more examples, read docs, integrate!
+```
+
+**Total time to here:** ~20 minutes
+
+**Next step:** Read README.md
+
+---
+
+**Congratulations! Your factual check system is working!** 🎉
